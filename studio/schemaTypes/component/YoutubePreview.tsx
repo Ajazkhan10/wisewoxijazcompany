@@ -1,0 +1,14 @@
+import React from 'react'
+import getYouTubeId from 'get-youtube-id'
+import YouTube from 'react-youtube'
+
+interface Props {
+  url: string
+}
+
+const YoutubePreview: React.FC<Props> = ({ url }) => {
+  const id = getYouTubeId(url)
+  return <YouTube videoId={id} />
+}
+
+export default YoutubePreview

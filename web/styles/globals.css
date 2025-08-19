@@ -1,0 +1,134 @@
+
+@import "tailwindcss";
+
+@layer theme;
+@import './theme.css' layer(theme);
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+.Toastify > div {
+  min-width: 375px;
+  width: fit-content !important;
+}
+.Toastify > div > div {
+  min-width: 375px;
+  padding: 0px 16px;
+  width: fit-content;
+  background-color: #121214;
+}
+
+
+
+
+@layer utilities {
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+
+.Testimonial_Swiper_slider .swiper-button-prev,
+.Testimonial_Swiper_slider .swiper-button-next {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    padding: 12px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+}
+
+.Testimonial_Swiper_slider .swiper-button-prev:hover,
+.Testimonial_Swiper_slider .swiper-button-next:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.Testimonial_Swiper_slider .swiper-button-prev::after,
+.Testimonial_Swiper_slider .swiper-button-next::after {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+
+/* Swiper Pagination Custom Styles */
+.Testimonial_Swiper_slider .swiper-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+
+    gap: 40px;
+}
+
+.Testimonial_Swiper_slider .swiper-pagination-bullet {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    background-color: white;
+    opacity: 0.4;
+    border-radius: 50%;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Circle ring on hover or active */
+.Testimonial_Swiper_slider .swiper-pagination-bullet::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: -16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    transition: all 0.3s ease-in-out;
+}
+
+.Testimonial_Swiper_slider .swiper-pagination-bullet:hover::before {
+    border-color: white;
+}
+
+.Testimonial_Swiper_slider .swiper-pagination-bullet.swiper-pagination-bullet-active {
+    opacity: 1;
+}
+
+.Testimonial_Swiper_slider .swiper-pagination-bullet.swiper-pagination-bullet-active::before {
+    border-color: white;
+}
+
+.Testimonial_Swiper_slider .swiper-pagination {
+    display: none;
+}
+
+.Testimonial_Swiper_slider .swiper-button-prev,
+.Testimonial_Swiper_slider .swiper-button-next {
+    display: flex;
+}
+
+@media (max-width: 768px) {
+
+    .Testimonial_Swiper_slider .swiper-button-prev,
+    .Testimonial_Swiper_slider .swiper-button-next {
+        display: none;
+    }
+
+    .Testimonial_Swiper_slider .swiper-pagination {
+        display: flex;
+    }
+}
